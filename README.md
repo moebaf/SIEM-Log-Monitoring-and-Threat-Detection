@@ -42,6 +42,51 @@ Install the Windows Wazuh agent
 Windows event collection
 <img width="1912" height="908" alt="Screenshot 2026-11-18 181736" src="https://github.com/user-attachments/assets/b061dff5-2c5c-48e6-ba5b-2fbfea123726" />
 
+
+
+phase 2 send retrive the network logs using a pythin script
+
+1. Confirmed router connectivity
+- Verified that JUMANA could access the router at 192.168.100.1 over HTTPS.
+2. Accessed the router interface
+- Opened the router administration page through a web browser.
+3. Inspected the router login page
+- Examined its JavaScript files to understand the login and security-token process.
+- Identified the login endpoint and token-generation mechanism.
+4. Located the User Log page
+- Navigated to Maintenance → User Log.
+- Identified the page address as /index.asp.
+5. Inspected browser network requests
+- Opened Developer Tools and monitored requests while refreshing the User Log page.
+6. Identified the log download endpoint
+- Found /html/ssmp/userlog/logviewdown.cgi.
+- Confirmed that it uses a POST request and returns HTTP 200.
+7. Identified the required request parameters
+- FileType
+- RequestFile
+- logtype
+- x.X_HW_Token
+8. Identified authentication requirements
+- Found that the request uses router session cookies and a temporary security token.
+- Identified the request content type as application/x-www-form-urlencoded.
+9. Confirmed the downloaded log format
+- Identified the downloaded file as hwontlog.txt.
+- Confirmed that it is plain text encoded in UTF-8.
+10. Inspected actual router log entries
+- Confirmed that the file contains administrator logins, logouts, diagnostic activity and system events.
+
+
+successfully reached the router's authentication endpoint and received a 67-byte response
+<img width="343" height="86" alt="image" src="https://github.com/user-attachments/assets/cbff31bc-2dfa-4cfb-8469-7a0d0b72ac75" />
+
+Perfect. We've confirmed that /asp/GetRandCount.asp returns a 64-character hexadecimal security token, preceded by a UTF-8 BOM.
+<img width="430" height="251" alt="image" src="https://github.com/user-attachments/assets/7a077a32-884e-44e8-aa88-2015dd755a17" />
+
+The router returned HTTP 200, and JUMANA received a session cookie.
+<img width="398" height="98" alt="image" src="https://github.com/user-attachments/assets/bb656a6e-6511-4054-8f3c-a660564dfada" />
+
+
+
 - Task 2
 - Task 3
 
