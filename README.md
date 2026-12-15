@@ -2,34 +2,68 @@
 
 ## Project Summary
 
-This project focuses on building a home security monitoring lab using Wazuh SIEM and Suricata IDS.
+I built a home security monitoring lab using Wazuh SIEM and Suricata IDS.
 
-I used an old HP ProBook laptop running Debian 13 as my dedicated home server. Wazuh was deployed to monitor endpoints and collect security events, while Suricata was installed to monitor network traffic and detect suspicious activity.
+I used an old HP ProBook laptop running Debian 13 as my dedicated home server. I deployed Wazuh to monitor endpoints and collect security events, then installed Suricata to monitor network traffic and identify suspicious activity.
 
-I also integrated Suricata with Wazuh so that network security events could be collected and viewed from a central dashboard.
+I also integrated Suricata with Wazuh so I could view network security events from one central dashboard.
 
-The project will also involve simulating security threats, investigating alerts and testing the detection capabilities of both tools.
+After setting up the monitoring environment, I used Kali Linux to simulate different attacks against my home server and investigated the activity using Wazuh and Suricata.
+
+## Tasks Completed
+
+- Set up a dedicated Debian 13 home server.
+- Deployed Wazuh using Docker.
+- Generated certificates and configured Wazuh services.
+- Connected my Windows computer to Wazuh using an agent.
+- Installed and configured Suricata IDS.
+- Integrated Suricata logs with Wazuh.
+- Verified that security events were appearing in Wazuh.
+- Simulated an Nmap port scan against my home server.
+- Simulated failed SSH login attempts.
+- Deployed OWASP Juice Shop for web attack testing.
+- Performed a controlled SQL injection test.
+- Investigated the results using Wazuh and Suricata.
+
+## Home Lab Setup and Tools Used
+
+### Lab Setup
+
+I used three computers connected to my home network:
+
+| Device | Purpose | IP Address |
+|---|---|---|
+| HP ProBook (JUMANA) | Debian server running Wazuh and Suricata | `192.168.100.27` |
+| Windows 11 laptop | Accessing the Wazuh dashboard and monitoring events | `192.168.100.16` |
+| Kali Linux | Simulating attacks against the home server | `192.168.100.5` |
+
+### Tools Used
+
+| Tool | Purpose |
+|---|---|
+| Debian 13 | Home server operating system |
+| Wazuh 4.14.10 | SIEM and endpoint security monitoring |
+| Suricata 7.0.10 | Network intrusion detection |
+| Docker | Deploying and managing Wazuh and Juice Shop |
+| Windows 11 | Endpoint monitoring |
+| Kali Linux | Attack simulation |
+| Nmap | Network scanning and port discovery |
+| OWASP Juice Shop | Web application security testing |
+| GitHub | Project documentation |
 
 ---
 
-## 1. Objective
-
-The objective is to build a functional security monitoring environment that can:
-
-- Monitor connected devices and collect their security logs.
-- Detect suspicious network activity and potential threats.
-- Monitor Windows endpoint activity.
-- Analyse network traffic using Suricata.
-- Integrate Suricata with Wazuh for centralised security monitoring.
-- Investigate security alerts and understand how threats are detected.
-
----
-
-# 2. Project Activities
+# Practical Activities
 
 # Phase 1: SIEM Setup and Configuration
 
-## Step 1: Prepare the Home Server
+## Game Plan
+
+The first phase focused on building the monitoring environment. I prepared my home server, deployed Wazuh, connected my Windows computer, and installed Suricata.
+
+The final step was integrating Suricata with Wazuh so that network security events could be viewed from the Wazuh dashboard.
+
+### Step 1: Prepare the Home Server
 
 I used an old HP ProBook laptop as a dedicated home server.
 
@@ -39,334 +73,379 @@ Activities performed:
 - Prepared the server for security monitoring.
 - Connected the server to my home network.
 
-**Screenshot: Home Server Setup**
+<img width="550" alt="Home Server Setup" src="https://github.com/user-attachments/assets/aef0af48-6453-4179-91fa-703b4e3dee04" />
 
-![Home Server Setup](https://github.com/user-attachments/assets/aef0af48-6453-4179-91fa-703b4e3dee04)
+### Step 2: Download Wazuh Docker
 
-## Step 2: Download Wazuh Docker
+I downloaded the Wazuh Docker repository to deploy the SIEM components on my Debian server.
 
-Downloaded the Wazuh Docker repository to deploy the SIEM components.
+<img width="550" alt="Downloading Wazuh Docker" src="https://github.com/user-attachments/assets/7ee2d90e-c913-4d72-b440-232b9ecbde53" />
 
-**Screenshot: Downloading Wazuh Docker**
+### Step 3: Generate Wazuh Certificates
 
-![Download Wazuh Docker](https://github.com/user-attachments/assets/7ee2d90e-c913-4d72-b440-232b9ecbde53)
+I generated the required security certificates to allow secure communication between the Wazuh components.
 
-## Step 3: Generate Wazuh Certificates
+<img width="550" alt="Generating Wazuh Certificates" src="https://github.com/user-attachments/assets/2c4a0c47-6993-452e-83d7-384fcb633d74" />
 
-Generated the required security certificates for communication between the Wazuh components.
+<img width="550" alt="Certificate Generation" src="https://github.com/user-attachments/assets/61e67ff3-504a-4600-beed-abec84b2ce31" />
 
-**Screenshot: Generating Certificates**
+### Step 4: Configure Credentials and Validate Deployment
 
-![Generate Certificates](https://github.com/user-attachments/assets/2c4a0c47-6993-452e-83d7-384fcb633d74)
+I configured the Wazuh credentials and checked the Docker configuration before starting the services.
 
-![Certificate Generation](https://github.com/user-attachments/assets/61e67ff3-504a-4600-beed-abec84b2ce31)
+<img width="550" alt="Wazuh Credentials and Configuration" src="https://github.com/user-attachments/assets/d32efa15-5139-4575-927d-1a3ce0fb00aa" />
 
-## Step 4: Configure Credentials and Validate Deployment
+### Step 5: Start Wazuh Services
 
-Configured the Wazuh credentials and checked the Docker configuration before starting the services.
+I started the Wazuh services using Docker Compose and confirmed that the deployment was running.
 
-**Screenshot: Configuration and Validation**
+<img width="550" alt="Wazuh Services Running" src="https://github.com/user-attachments/assets/c7cf1103-d96c-49e4-9a80-aff77703dab1" />
 
-![Configure Credentials](https://github.com/user-attachments/assets/d32efa15-5139-4575-927d-1a3ce0fb00aa)
+### Step 6: Access the Wazuh Dashboard
 
-## Step 5: Start Wazuh Services
-
-Started the Wazuh services using Docker Compose and confirmed that the deployment was running.
-
-**Screenshot: Wazuh Services Running**
-
-![Start Wazuh Services](https://github.com/user-attachments/assets/c7cf1103-d96c-49e4-9a80-aff77703dab1)
-
-## Step 6: Access the Wazuh Dashboard
-
-Accessed the Wazuh dashboard from my Windows computer through a web browser.
+I accessed the Wazuh dashboard from my Windows computer through a web browser.
 
 This allowed me to manage the SIEM and monitor security events from another device.
 
-**Screenshot: Wazuh Dashboard**
+<img width="550" alt="Wazuh Dashboard" src="https://github.com/user-attachments/assets/8667be62-a098-447f-96fb-94bb8a071b5b" />
 
-![Wazuh Dashboard](https://github.com/user-attachments/assets/8667be62-a098-447f-96fb-94bb8a071b5b)
+### Step 7: Install and Connect the Windows Agent
 
-## Step 7: Install and Connect the Windows Agent
-
-Installed the Wazuh agent on my Windows computer and connected it to the Wazuh manager.
+I installed the Wazuh agent on my Windows computer and connected it to the Wazuh manager.
 
 This allowed Wazuh to collect security information from the Windows endpoint.
 
-**Screenshot: Windows Agent Installation**
+<img width="550" alt="Windows Agent Installation" src="https://github.com/user-attachments/assets/c5e3efa8-4509-4a46-b01c-7426022a1705" />
 
-![Windows Agent Installation](https://github.com/user-attachments/assets/c5e3efa8-4509-4a46-b01c-7426022a1705)
+### Step 8: Verify Windows Event Collection
 
-## Step 8: Verify Windows Event Collection
+I confirmed that the Windows endpoint was communicating with Wazuh and that security events were being collected.
 
-Confirmed that the Windows endpoint was communicating with Wazuh and that security events were being collected.
+<img width="550" alt="Windows Event Collection" src="https://github.com/user-attachments/assets/b061dff5-2c5c-48e6-ba5b-2fbfea123726" />
 
-**Screenshot: Windows Event Collection**
+### Step 9: Install Suricata
 
-![Windows Event Collection](https://github.com/user-attachments/assets/b061dff5-2c5c-48e6-ba5b-2fbfea123726)
+I installed Suricata on Debian 13 to provide network intrusion detection.
 
-## Step 9: Install Suricata
+<img width="550" alt="Suricata Installation" src="https://github.com/user-attachments/assets/4a4af3a8-3740-414b-8548-7fbee8289841" />
 
-Installed Suricata on Debian 13 to provide network intrusion detection.
+I fixed the initial configuration issues and successfully started the Suricata service.
 
-**Screenshot: Suricata Installation**
+<img width="550" alt="Suricata Service Started" src="https://github.com/user-attachments/assets/c198e762-e953-4abb-8279-ef2d8dbcd831" />
 
-![Suricata Installation](https://github.com/user-attachments/assets/4a4af3a8-3740-414b-8548-7fbee8289841)
+I also verified the Suricata installation and configuration.
 
-Fixed the initial configuration issues and successfully started the Suricata service.
+<img width="550" alt="Suricata Configuration" src="https://github.com/user-attachments/assets/7eaaecec-3d65-4c1e-9cc6-b08951305764" />
 
-**Screenshot: Suricata Service Started**
+### Step 10: Configure Suricata Network Monitoring
 
-![Suricata Service Started](https://github.com/user-attachments/assets/c198e762-e953-4abb-8279-ef2d8dbcd831)
-
-Verified the Suricata installation and configuration.
-
-**Screenshot: Suricata Configuration**
-
-![Suricata Configuration](https://github.com/user-attachments/assets/7eaaecec-3d65-4c1e-9cc6-b08951305764)
-
-## Step 10: Configure Suricata Network Monitoring
-
-Configured Suricata to monitor the `wlo1` network interface on the Debian server.
-<img width="445" height="382" alt="image" src="https://github.com/user-attachments/assets/8ecc48e1-d15a-4444-9ce2-49b22b1c38ac" />
+I configured Suricata to monitor the `wlo1` network interface on my Debian server.
 
 Activities performed:
 
 - Configured the correct network interface.
-
 - Updated Suricata detection rules.
 - Started and verified the Suricata service.
 - Enabled EVE JSON logging.
 - Confirmed that network events were being recorded in `eve.json`.
 
-## Step 11: Integrate Suricata with Wazuh
+<img width="550" alt="Suricata Network Interface" src="https://github.com/user-attachments/assets/8ecc48e1-d15a-4444-9ce2-49b22b1c38ac" />
 
-Integrated Suricata with the Wazuh manager to collect and analyse network security events from a central dashboard.
+### Step 11: Integrate Suricata with Wazuh
+
+I integrated Suricata with the Wazuh manager so that network security events could be collected and analysed from the central dashboard.
 
 Activities performed:
 
 - Mounted `/var/log/suricata/eve.json` into the Wazuh Manager container.
-
 - Configured Wazuh to collect Suricata JSON events.
 - Increased the JSON decoder field limit to handle Suricata events.
 - Restarted the Wazuh Manager.
-- Confirmed that Wazuh was successfully analysing the Suricata log file.
+- Confirmed that Wazuh was analysing the Suricata log file.
 - Verified that Suricata alerts were appearing in Wazuh `alerts.json`.
 
+**Note:** Suricata monitors traffic visible to the Debian server. It does not capture all traffic across the home network.
 
-**Note:** Suricata currently monitors traffic visible to the Debian server. It does not capture all traffic across the home network.
-
----
 ### Step 12: Verify Suricata Alerts in Wazuh
 
-Verified that Wazuh successfully collected and processed Suricata JSON events.
+I checked the Wazuh dashboard to confirm that Suricata events were being collected and processed.
 
-- Wazuh rule ID: 86601
-- Decoder: JSON
-- Alert groups: ids, suricata
-- Source: /var/log/suricata/eve.json
+The integration used the following configuration:
 
-Confirmed that Suricata alerts were generated from network traffic.
+| Setting | Result |
+|---|---|
+| Wazuh rule ID | 86601 |
+| Decoder | JSON |
+| Alert groups | `ids`, `suricata` |
+| Log source | `/var/log/suricata/eve.json` |
 
-<img width="958" height="475" alt="image" src="https://github.com/user-attachments/assets/5b7d0734-63a8-4bbc-ab39-4b986ce69145" />
+<img width="550" alt="Suricata Alert in Wazuh" src="https://github.com/user-attachments/assets/5b7d0734-63a8-4bbc-ab39-4b986ce69145" />
 
+I also checked Threat Hunting and confirmed that Suricata events were appearing in Wazuh.
 
-#### Verification Results
+The dashboard displayed 704 events within the selected last 24 hours time range.
 
-Successfully integrated Suricata with Wazuh.
+<img width="550" alt="Suricata Events in Wazuh Threat Hunting" src="https://github.com/user-attachments/assets/ef92c566-0024-4f6a-ba90-1e67d912105e" />
 
-- Wazuh rule ID: 86601
-- Decoder: JSON
-- Alert group: ids, suricata
-- Events displayed in Threat Hunting: 704
-- Time range: Last 24 hours
+### Phase 1 Result
 
-Suricata alerts were successfully collected, processed
-and displayed in the Wazuh dashboard.
-<img width="959" height="478" alt="image" src="https://github.com/user-attachments/assets/ef92c566-0024-4f6a-ba90-1e67d912105e" />
+The Wazuh and Suricata monitoring environment was successfully deployed and integrated.
 
+I could access the Wazuh dashboard from my Windows computer, collect Windows endpoint events, and view Suricata network security events through Wazuh.
+
+---
 
 # Phase 2: Attack Simulation and Threat Detection
 
+## Game Plan
 
-This phase focuses on simulating common cyberattacks in a controlled home lab, detecting them using security monitoring tools, and investigating the resulting alerts.
+In this phase, I used Kali Linux to simulate controlled attacks against my home lab.
 
-Each attack will be performed and investigated individually. After identifying the activity, a suitable response or recommendation will be documented before moving on to the next attack.
+For each activity, I generated the traffic, monitored the results using Suricata and Wazuh, and investigated the events to understand what was detected.
 
-### Planned Activities
+The activities were performed individually, with recommendations documented after each investigation.
 
-1. **Port Scanning**
-   - Simulate Nmap scans.
-   - Detect and investigate scanning activity.
-   - Identify the source IP and exposed ports.
-   - Recommend or apply appropriate restrictions.
+## Activity 1: Port Scanning
 
-2. **SSH Brute-Force Attack**
-   - Simulate controlled failed login attempts.
-   - Detect and investigate authentication alerts.
-   - Identify the source IP and targeted account.
-   - Apply measures to prevent further attempts.
+### Game Plan
 
-3. **Web Attack Simulation**
-   - Simulate common web attacks in a controlled environment.
-   - Detect and investigate suspicious requests.
-   - Identify affected services and potential risks.
-   - Recommend or apply appropriate protection.
+I used Nmap on Kali Linux to scan my home server and identify accessible ports.
 
-4. **Suspicious Network Activity**
-   - Generate controlled suspicious network traffic.
-   - Detect and investigate Suricata alerts.
-   - Identify the source, destination and nature of the activity.
-   - Recommend or apply suitable blocking measures.
+I then checked Wazuh to investigate the network events generated during the scan and understand what Suricata observed.
 
+### Step 1: Check Connectivity to the Home Server
 
+Before scanning, I used ping from Kali Linux to confirm that my home server was reachable.
 
+<img width="550" alt="Kali Linux Ping to JUMANA" src="https://github.com/user-attachments/assets/b13a6a48-92f1-49b7-9b2e-3e46a77b31fc" />
 
-1. use my kali to scan my homeserver - this can be done by hackers to find open ports to attack so we will use my kali to run
-nmap and we will be watching or wazuh from main laptop that uses Suricata from home server to catch the attack 
+### Step 2: Perform an Nmap Scan
 
-step one check if my kali can reach my homeserver thru ping
-<img width="409" height="148" alt="image" src="https://github.com/user-attachments/assets/b13a6a48-92f1-49b7-9b2e-3e46a77b31fc" />
+I ran an Nmap scan against JUMANA to identify open TCP ports.
 
-perfom the nmap scan 
-<img width="405" height="257" alt="image" src="https://github.com/user-attachments/assets/12c9a0c0-7f8d-4800-871c-e75a1a063afb" />
+The scan identified the following open ports:
 
-next i checked my wazuh i went to events under threat hunting and set the timer to 24 hrs only and i checked for when the scan happed since i remember running the scan around(time) but in an actual scenario i would be investigating this as i go
-then i found 
-<img width="959" height="481" alt="image" src="https://github.com/user-attachments/assets/2ca82363-e366-413c-8f31-6d26da2749c9" />
+- 22
+- 53
+- 80
+- 443
+- 3000
+- 3001
+- 8000
+- 8080
+- 8443
+- 9200
 
-The alerts include:
-- SURICATA HTTP Request line incomplete
-- SURICATA HTTP unable to match response to request
-- SURICATA Applayer Detect protocol only one direction
-- SURICATA HTTP request field missing colon
-- SURICATA Applayer Mismatch protocol both directions
-These indicate that Suricata encountered traffic that did not match the expected application protocol. This is consistent with the unusual probes generated during our Nmap scan.
+<img width="550" alt="Nmap Scan Results" src="https://github.com/user-attachments/assets/12c9a0c0-7f8d-4800-871c-e75a1a063afb" />
 
-then to further inspect you open the log its self and go thru the detials 
-<img width="479" height="441" alt="image" src="https://github.com/user-attachments/assets/4ee067a2-251b-4fab-9458-3fe03ca74c2e" />
+### Step 3: Investigate the Events in Wazuh
 
-**Wazuh Detection Evidence**
+After running the scan, I opened Threat Hunting in Wazuh and selected a 24-hour time range.
 
-Wazuh received a Suricata alert associated with traffic from Kali Linux (192.168.100.5) to JUMANA (192.168.100.27). The alert identified an incomplete HTTP request on TCP port 8080 during the Nmap scan.
+I used the approximate time of the scan to locate the related events.
+
+<img width="550" alt="Wazuh Events Related to Port Scanning" src="https://github.com/user-attachments/assets/2ca82363-e366-413c-8f31-6d26da2749c9" />
+
+The events included the following Suricata alerts:
+
+- `SURICATA HTTP Request line incomplete`
+- `SURICATA HTTP unable to match response to request`
+- `SURICATA Applayer Detect protocol only one direction`
+- `SURICATA HTTP request field missing colon`
+- `SURICATA Applayer Mismatch protocol both directions`
+
+These alerts indicate that Suricata encountered traffic that did not match the expected application protocol. This was consistent with the unusual probes generated during the Nmap scan.
+
+### Step 4: Inspect the Alert Details
+
+I opened one of the events to investigate the details and identify the traffic involved.
+
+<img width="550" alt="Wazuh Suricata Alert Details" src="https://github.com/user-attachments/assets/4ee067a2-251b-4fab-9458-3fe03ca74c2e" />
+
+Wazuh received a Suricata alert associated with traffic from Kali Linux (`192.168.100.5`) to JUMANA (`192.168.100.27`).
+
+The alert identified an incomplete HTTP request on TCP port 8080 during the Nmap scan.
+
+### Investigation Findings
+
+| Field | Result |
+|---|---|
+| Source IP | `192.168.100.5` |
+| Target IP | `192.168.100.27` |
+| Target | JUMANA |
+| Activity | Nmap port scan |
+| Open ports identified | 10 |
+| Monitoring tool | Suricata |
+| SIEM | Wazuh |
+
+Suricata observed unusual application-layer traffic associated with the scan, and Wazuh collected the resulting Suricata alert.
+
+These events were not a specific Nmap port-scanning detection signature, but they provided useful information for investigating the traffic.
 
 ### Recommendation
 
-Although the scan did not identify a confirmed compromise, it demonstrated that several TCP ports are accessible on JUMANA.
+Based on the investigation, I recommend:
 
 - Keep only necessary services and ports accessible.
 - Restrict administrative services such as SSH to trusted devices.
 - Monitor network activity for unexpected connections and repeated scanning attempts.
-- Continue using Suricata and Wazuh to detect and investigate suspicious traffic.
-- Identify and verify the source IP address of unexpected scans to determine whether the activity comes from an authorised device or an unknown host.
+- Continue using Suricata and Wazuh to investigate suspicious traffic.
+- Identify and verify the source IP of unexpected scans.
 - Investigate the source device and its owner before taking any blocking action.
 
-No services were blocked or disabled because the currently accessible ports are required for the home lab.
-
-
-
-## ssh brute force
-
-#### Step 1: Verify SSH Availability
-
-Used Nmap from Kali Linux to check whether SSH was accessible on JUMANA.
-
-**Finding:** TCP port 22 was open, confirming that the SSH service was reachable.
-
-**Evidence:** Nmap scan showing port 22 open.
-<img width="411" height="169" alt="image" src="https://github.com/user-attachments/assets/0581d9f3-f174-442e-99be-c80c22532d87" />
-
-next generate a false log in attaempt 
-
-<img width="408" height="109" alt="image" src="https://github.com/user-attachments/assets/b6d426bd-b4f1-4798-9816-2eda7d9a18ed" />
-
-
-
-
-
-
-
-
-### Tools and Technologies
-
-- **Kali Linux:** Attack simulation.
-- **Wazuh:** Security monitoring and alert investigation.
-- **Suricata:** Network intrusion detection.
-- **Debian:** Home lab server.
-
-### Expected Outcomes
-
-- Gain practical experience simulating common attacks.
-- Detect and investigate suspicious security events.
-- Identify relevant IP addresses, ports and affected services.
-- Apply basic defensive measures.
-- Document findings, responses and lessons learned.
-This is the main practical phase of the project.
-
-The objective is to simulate controlled security activities, observe how Wazuh and Suricata respond, and investigate the alerts generated.
-
-Each test will include:
-
-- **Objective:** What I want to test.
-- **Activity:** What I did.
-- **Detection:** What Wazuh or Suricata detected.
-- **Findings:** What the results mean.
-- **Evidence:** Screenshots of the activity and alerts.
-
-## Test 1: To Be Added
-
-## Test 2: To Be Added
-
-## Test 3: To Be Added
+No services were blocked or disabled because the currently accessible ports are required for my home lab.
 
 ---
 
-# Phase 3: Findings, Lessons Learned and Conclusion
+## Activity 2: SSH Brute-Force Attack
 
-## Key Findings
+### Game Plan
 
-To be completed after the attack simulation and detection tests.
+I used Kali Linux to generate controlled failed SSH login attempts against JUMANA.
 
-## Challenges Encountered
+I then checked the authentication events collected by the Wazuh agent installed on my Debian server to see whether the repeated failures were detected.
 
-To be completed as the project progresses.
+### Step 1: Verify SSH Availability
 
-## Lessons Learned
+I used Nmap from Kali Linux to check whether SSH was accessible on JUMANA.
 
-To be completed after the practical testing phase.
+The scan confirmed that TCP port 22 was open.
 
-## Conclusion
+<img width="550" alt="Nmap Showing SSH Port Open" src="https://github.com/user-attachments/assets/0581d9f3-f174-442e-83be-c80c22532d87" />
 
-To be completed after all project activities and tests have been completed.
+### Step 2: Generate Failed SSH Login Attempts
 
----
+I attempted to log in to JUMANA from Kali Linux using an incorrect password to generate failed authentication events.
 
-# 3. Tools and Technologies
+<img width="550" alt="Failed SSH Login Attempt" src="https://github.com/user-attachments/assets/b6d426bd-b4f1-4798-9816-2eda7d9a18ed" />
 
-| Tool | Purpose |
+### Step 3: Check the Events in Wazuh
+
+I opened Wazuh and checked the events collected from my Debian server.
+
+This allowed me to see whether the failed login attempts were being recorded.
+
+<img width="550" alt="Wazuh SSH Authentication Alerts" src="https://github.com/user-attachments/assets/fd787e38-587b-4b38-82f7-bce9811349e0" />
+
+### Step 4: Investigate the Alert Details
+
+Wazuh successfully detected repeated failed SSH authentication attempts originating from Kali Linux.
+
+The main alert contained the following information:
+
+| Field | Result |
 |---|---|
-| Debian 13 | Home server operating system |
-| Wazuh 4.14.10 | SIEM and endpoint security monitoring |
-| Suricata 7.0.10 | Network intrusion detection |
-| Docker | Deployment and management of Wazuh |
-| Windows 11 | Endpoint monitoring |
-| Huawei HG8245X6-20 | Home network environment |
-| GitHub | Project documentation and evidence |
+| Source IP | `192.168.100.5` |
+| Target | JUMANA |
+| Target username | `mxmd` |
+| Detection rule | 2502 |
+| Alert level | 10 |
+| MITRE ATT&CK | T1110 – Brute Force |
+| Log source | journald |
+
+Wazuh identified the repeated authentication failures and generated a high-severity alert.
+
+<img width="550" alt="SSH Brute Force Alert Details" src="https://github.com/user-attachments/assets/ef0d53fd-5ed4-41d6-801b-92a2ac4e8dcc" />
+
+### Recommendation
+
+Based on the investigation, I recommend:
+
+- Restrict SSH access to trusted devices.
+- Use SSH key authentication where possible.
+- Monitor repeated failed login attempts.
+- Investigate unfamiliar source IP addresses before taking action.
+- Consider firewall restrictions to reduce unauthorised SSH access.
+
+No configuration changes were applied during this activity. The failed authentication attempts were successfully detected and investigated using Wazuh.
 
 ---
 
-## 4. Project Environment
+## Activity 3: Web Attack Simulation – SQL Injection
 
-| Component | Details |
+### Game Plan
+
+I deployed OWASP Juice Shop in a separate Docker container on JUMANA to provide a controlled web application testing environment.
+
+I accessed the application from Kali Linux and performed a SQL injection test against its login page. After the test, I checked Suricata and Wazuh to investigate the resulting network activity.
+
+### Step 1: Deploy OWASP Juice Shop
+
+I deployed Juice Shop in a separate Docker container on my Debian server.
+
+<img width="550" alt="Deploying OWASP Juice Shop" src="https://github.com/user-attachments/assets/7254d5b9-4ddd-4480-b0d9-eb68c21b2ac5" />
+
+I confirmed that the container was running and checked the address used to access the application.
+
+<img width="550" alt="Juice Shop Running Container" src="https://github.com/user-attachments/assets/6e15ee0c-f0b0-4cd0-95e8-7e5518645455" />
+
+### Step 2: Access the Application
+
+I opened Juice Shop from my Windows computer to confirm that the application was accessible.
+
+<img width="550" alt="Juice Shop in Browser" src="https://github.com/user-attachments/assets/46e3e0ca-5e8e-4bce-8fcf-0b5970585ad2" />
+
+### Step 3: Check Connectivity from Kali Linux
+
+Before performing the test, I checked that Kali Linux could reach the Juice Shop application.
+
+<img width="550" alt="Kali Linux Connectivity Test" src="https://github.com/user-attachments/assets/8a65de22-858d-45ba-b596-23670afcef82" />
+
+### Step 4: Open the Login Page
+
+I opened the Juice Shop login page from my Kali Linux machine.
+
+<img width="550" alt="Juice Shop Login Page" src="https://github.com/user-attachments/assets/3924e347-e76e-4f0f-8306-0b320a7a3fc4" />
+
+### Step 5: Perform the SQL Injection Test
+
+I used the SQL injection test string `' OR 1=1--` in the login field.
+
+The test was successful and bypassed the login authentication, granting access to the administrator account.
+
+<img width="550" alt="Successful SQL Injection Login Bypass" src="https://github.com/user-attachments/assets/229862b7-8ead-41ca-a880-1991256c34f0" />
+
+### Step 6: Investigate the Network Events
+
+After the test, I checked the events in Wazuh to investigate the activity.
+
+<img width="550" alt="Wazuh Events After SQL Injection Test" src="https://github.com/user-attachments/assets/bcf2dd01-b00d-4bf6-ab4f-509df38df5b0" />
+
+Suricata captured HTTP traffic between Kali Linux and the Juice Shop application. However, I did not find a specific SQL injection alert in Wazuh.
+
+### Investigation Findings
+
+| Field | Result |
 |---|---|
-| Server | HP ProBook 450 G2 |
-| Hostname | JUMANA |
-| Operating System | Debian 13 |
-| SIEM | Wazuh 4.14.10 |
-| IDS | Suricata 7.0.10 |
-| Deployment | Docker |
-| Endpoint | Windows 11 |
-| Network Interface | `wlo1` |
-| Network Environment | Home LAN |
+| Attack | SQL Injection |
+| Source IP | `192.168.100.5` |
+| Target IP | `192.168.100.27` |
+| Target port | `3002` |
+| Application | OWASP Juice Shop |
+| Result | Successful login bypass |
+| Suricata | HTTP traffic captured |
+| Wazuh | No specific SQL injection alert observed |
 
-**Project Status:** In Progress
+The Juice Shop application logs also confirmed that the Login Admin challenge was successfully solved.
+
+### Recommendation
+
+Based on the investigation, I recommend:
+
+- Use parameterized SQL queries to prevent SQL injection.
+- Validate and safely handle user input.
+- Implement a Web Application Firewall (WAF) to help detect and block malicious requests.
+- Improve monitoring rules to identify suspicious SQL injection patterns.
+- Continue monitoring application and network logs using Wazuh and Suricata.
+
+No defensive configuration changes were applied during this exercise.
+
+---
+
+# Project Status
+
+**Status:** In Progress
+
+The home lab monitoring environment is operational, and three controlled attack simulations have been completed and investigated.
+
+Further work can focus on improving detection rules, expanding the monitoring environment, and documenting additional security investigations.
