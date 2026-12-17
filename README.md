@@ -311,7 +311,8 @@ I used Nmap from Kali Linux to check whether SSH was accessible on JUMANA.
 
 The scan confirmed that TCP port 22 was open.
 
-<img width="550" alt="Nmap Showing SSH Port Open" src="https://github.com/user-attachments/assets/0581d9f3-f174-442e-83be-c80c22532d87" />
+<img width="550" height="169" alt="Screenshot 2026-12-15 142223" src="https://github.com/user-attachments/assets/8a0008ab-b8da-428a-a554-7e5feca45553" />
+
 
 ### Step 2: Generate Failed SSH Login Attempts
 
